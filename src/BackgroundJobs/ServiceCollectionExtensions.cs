@@ -17,6 +17,7 @@ public static class ServiceCollectionExtensions
         services.AddQuartz(options =>
         {
             options.AddForeverJob<SessionsJob>(intervalSeconds: 60);
+            //options.AddForeverJob<BetSituationJob>(intervalSeconds: 5);
         });
 
         services.AddQuartzHostedService();

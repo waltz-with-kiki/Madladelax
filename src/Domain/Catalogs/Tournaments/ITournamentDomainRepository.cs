@@ -5,5 +5,5 @@ namespace Madladelax.Domain.Catalogs.Tournaments;
 
 public interface ITournamentDomainRepository : IDomainRepository<Tournament>
 {
-    public Task<Tournament?> FindByExternalIdAsync(string externalId, CancellationToken cancellationToken);
+    public Task<Tournament?> FindByExternalIdAsync(int externalId, CancellationToken cancellationToken);
 }

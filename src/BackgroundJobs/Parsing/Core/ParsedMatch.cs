@@ -16,20 +16,20 @@ public sealed class ParsedMatch
 
 public sealed class TournamentInfo
 {
-    public required string ExternalId { get; init; }
+    public required int ExternalId { get; init; }
     public required string Name { get; init; }
 }
 
 public sealed class TeamInfo
 {
-    public required string ExternalId { get; init; }
+    public required int ExternalId { get; init; }
     public required string Name { get; init; }
     public string? EmblemAddress { get; init; }
 }
 
 public sealed class GameInfo
 {
-    public required string ExternalId { get; init; }
+    public required int ExternalId { get; init; }
     public required string TeamAExtId { get; init; }
     public required string TeamBExtId { get; init; }
     public required string TournExtId { get; init; }
@@ -40,7 +40,7 @@ public sealed class GameInfo
 
 public sealed class BetInfo
 {
-    public required string ExternalId { get; init; }
+    public required int ExternalId { get; init; }
     public required string GameExtId { get; init; }
     public required BetType Type { get; init; }
     public required DateTimeOffset OpenTime { get; init; }

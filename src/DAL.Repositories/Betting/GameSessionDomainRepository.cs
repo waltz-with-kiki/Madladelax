@@ -12,7 +12,7 @@ internal sealed class GameSessionDomainRepository : DomainRepository<GameSession
     {
     }
 
-    public async Task<GameSession?> FindByExternalIdAsync(string externalId, CancellationToken cancellationToken)
+    public async Task<GameSession?> FindByExternalIdAsync(int externalId, CancellationToken cancellationToken)
     {
         return await _dbSet.Where(x => x.ExternalId == externalId).FirstOrDefaultAsync(cancellationToken);
     }

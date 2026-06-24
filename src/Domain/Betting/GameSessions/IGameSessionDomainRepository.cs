@@ -5,5 +5,5 @@ namespace Madladelax.Domain.Betting.GameSessions;
 
 public interface IGameSessionDomainRepository : IDomainRepository<GameSession>
 {
-    public Task<GameSession?> FindByExternalIdAsync(string externalId, CancellationToken cancellationToken);
+    public Task<GameSession?> FindByExternalIdAsync(int externalId, CancellationToken cancellationToken);
 }

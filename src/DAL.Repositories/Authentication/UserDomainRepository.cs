@@ -11,13 +11,4 @@ internal sealed class UserDomainRepository : DomainRepository<User>, IUserDomain
         : base(dbContext, timeProvider)
     {
     }
-
-    public async Task<User?> FindByEmailAsync(string email, CancellationToken cancellationToken)
-    {
-        return await _dbSet.FirstOrDefaultAsync(x => x.Email == email, cancellationToken);
-    }
-    public async Task<User?> GetByPhoneAsync(string phoneNumber, CancellationToken cancellationToken)
-    {
-        return await _dbSet.FirstOrDefaultAsync(x => x.PhoneNumber == phoneNumber, cancellationToken);
-    }
 }

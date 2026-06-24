@@ -12,7 +12,7 @@ internal sealed class TournamentDomainRepository : DomainRepository<Tournament>,
     {
     }
 
-    public async Task<Tournament?> FindByExternalIdAsync(string externalId, CancellationToken cancellationToken)
+    public async Task<Tournament?> FindByExternalIdAsync(int externalId, CancellationToken cancellationToken)
     {
         return await _dbSet.Where(x => x.ExternalId == externalId).FirstOrDefaultAsync(cancellationToken);
     }
