@@ -78,17 +78,17 @@ public sealed class MatchParser
         {
             Tournament = new TournamentInfo
             {
-                ExternalId = dto.League.Id.ToString(),
+                ExternalId = dto.League.Id,
                 Name = dto.League.Name,
             },
             TeamA = MapTeam(dto.Vs1),
             TeamB = MapTeam(dto.Vs2),
             Game = new GameInfo
             {
-                ExternalId = dto.Id.ToString(),
+                ExternalId = dto.Id,
                 TournExtId = dto.League.Id.ToString(),
-                TeamAExtId = dto.Vs1.Id,
-                TeamBExtId = dto.Vs2.Id,
+                TeamAExtId = dto.Vs1.Id.ToString(),
+                TeamBExtId = dto.Vs2.Id.ToString(),
                 Discipline = discipline,
                 StartTime = DateTimeOffset.FromUnixTimeMilliseconds(dto.Time),
                 BestOf = dto.Bo,

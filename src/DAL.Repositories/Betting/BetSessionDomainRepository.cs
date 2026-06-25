@@ -12,8 +12,9 @@ internal sealed class BetSessionDomainRepository : DomainRepository<BetSession>,
     {
     }
 
-    public async Task<List<string>> GetExternalIdsByGameAsync(Guid gameId, CancellationToken cancellationToken)
+    public async Task<List<int>?> GetExternalIdsByGameAsync(Guid gameId, CancellationToken cancellationToken)
     {
-        return await _dbSet.Where(x => x.GameSessionId == gameId && x.ExternalId != null).Select(x => x.ExternalId).ToListAsync(cancellationToken);
+        return await _dbSet.Where(x => x.GameSessionId == gameId)
+            .Select(x => x.ExternalId).ToListAsync(cancellationToken);
     }
 }

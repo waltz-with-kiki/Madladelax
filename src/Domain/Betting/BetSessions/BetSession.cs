@@ -8,9 +8,9 @@ public sealed class BetSession : DomainEntity
 {
     public Guid GameSessionId { get; private set; }
     public BetType Type { get; private set; }
-    public string? ExternalId { get; private set; }
+    public int ExternalId { get; private set; }
     public bool IsLive { get; private set; }
-    private BetSession(Guid gameSessionId, BetType type, string? externalId)
+    private BetSession(Guid gameSessionId, BetType type, int externalId)
     {
         GameSessionId = gameSessionId;
         Type = type;
@@ -18,7 +18,7 @@ public sealed class BetSession : DomainEntity
         IsLive = false;
     }
 
-    public static BetSession Create(Guid gameSessionId, BetType type, string? externalId = null)
+    public static BetSession Create(Guid gameSessionId, BetType type, int externalId)
         => new BetSession(gameSessionId, type, externalId);
 
     public void LiveNow()

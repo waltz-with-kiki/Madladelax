@@ -1,5 +1,6 @@
-﻿using Madladelax.Application.Contracts.Auth.Services;
+﻿using Madladelax.Application.Auth.Services;
 using Madladelax.Domain.Authentication.Users;
+using Madladelax.Domain.Authentication.Users.Login;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
@@ -23,7 +24,7 @@ public sealed class AuthService : IAuthService
         _userDomainRepository = userDomainRepository;
     }
 
-    public async Task<(string AccessToken, string RefreshToken)> GmailLoginAsync(string email, 
+    /*public async Task<(string AccessToken, string RefreshToken)> GmailLoginAsync(string email, 
         string googleId, CancellationToken cancellationToken)
     {
         var user = await _userDomainRepository.FindByEmailAsync(email, cancellationToken);
@@ -35,9 +36,9 @@ public sealed class AuthService : IAuthService
         }
 
         return GenerateTokenPair(user);
-    }
+    }*/
 
-    private (string AccessToken, string RefreshToken) GenerateTokenPair(User user)
+    public (string AccessToken, string RefreshToken) GenerateTokenPairByUser(UserAuth user)
     {
         return (
             GenerateJwtAccessToken(user),
@@ -45,7 +46,7 @@ public sealed class AuthService : IAuthService
             );
     }
 
-    private string GenerateJwtAccessToken(User user)
+    private string GenerateJwtAccessToken(UserAuth user)
     {
         var tokenHandler = new JwtSecurityTokenHandler();
         var key = Encoding.ASCII.GetBytes(_configuration["Jwt:Key"] ?? throw new ArgumentException());
@@ -53,7 +54,7 @@ public sealed class AuthService : IAuthService
         {
 
             Subject = new ClaimsIdentity([
-                new Claim(ClaimTypes.NameIdentifier, user.AuthCode()),
+                new Claim(ClaimTypes.NameIdentifier, user.AuthCode),
                 new Claim(ClaimTypes.Role, user.Role.Value.ToString()),
                 new Claim("role_name", user.Role.Name.ToString()),
                 new Claim("token_type", "access")
@@ -67,7 +68,7 @@ public sealed class AuthService : IAuthService
         return tokenHandler.WriteToken(token);
     }
 
-    private string GenerateRefreshToken(User user)
+    private string GenerateRefreshToken(UserAuth user)
     {
         var jti = Guid.NewGuid().ToString();
 
@@ -77,7 +78,7 @@ public sealed class AuthService : IAuthService
         {
             Subject = new ClaimsIdentity([
             new Claim(JwtRegisteredClaimNames.Jti, jti),
-                new Claim("auth", user.AuthCode()),
+                new Claim("auth", user.AuthCode),
                 new Claim("role_id", user.Role.Value.ToString()),
                 new Claim("token_type", "refresh")
             ]),

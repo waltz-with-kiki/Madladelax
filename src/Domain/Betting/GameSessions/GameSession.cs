@@ -12,9 +12,9 @@ public sealed class GameSession : DomainAuditableEntity
     public Discipline Discipline { get; private set; }
     public Tier Tier { get; private set; }
     public DateTimeOffset? StartTime { get; private set; }
-    public string? ExternalId { get; private set; }
+    public int ExternalId { get; private set; }
 
-    private GameSession(Guid tournamentId, Guid teamAId, Guid teamBId, Discipline discipline, DateTimeOffset? startTime, string? externalId)
+    private GameSession(Guid tournamentId, Guid teamAId, Guid teamBId, Discipline discipline, DateTimeOffset? startTime, int externalId)
     {
         TournamentId = tournamentId;
         TeamAId = teamAId;
@@ -28,7 +28,7 @@ public sealed class GameSession : DomainAuditableEntity
     public static GameSession Create(Guid tournamentId, Guid teamAId,
         Guid teamBId, Discipline discipline,
         DateTimeOffset? startTime,
-        string? externalId = null)
+        int externalId)
         => new GameSession(tournamentId,
             teamAId,
             teamBId,

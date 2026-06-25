@@ -43,7 +43,7 @@ public sealed record LeagueDto(
 /// В sublist могут быть Over/Under — тогда Name = "Over" / "Under".
 /// </summary>
 public sealed record TeamSlotDto(
-    [property: JsonPropertyName("id")] string Id,
+    [property: JsonPropertyName("id")] int Id,
     [property: JsonPropertyName("image")] string? Image,
     [property: JsonPropertyName("name")] string Name,
     [property: JsonPropertyName("odds")] double? Odds,
@@ -67,7 +67,7 @@ public sealed record TeamSlotDto(
 /// <param name="TotalScore">Линия тотала (для type=12)</param>
 /// <param name="RemainTime">Миллисекунды до открытия ставки (< 0 = уже открыта или истекла)</param>
 public sealed record SubMatchDto(
-    [property: JsonPropertyName("id")] string Id,
+    [property: JsonPropertyName("id")] int Id,
     [property: JsonPropertyName("bo")] int Bo,
     [property: JsonPropertyName("map")] int Map,
     [property: JsonPropertyName("type")] int Type,

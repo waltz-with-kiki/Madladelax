@@ -1,40 +1,34 @@
 ﻿
 using Domain.Primitives.EntityTemplates;
 using Madladelax.Domain.Authentication.Enums;
-
+using Madladelax.Domain.Authentication.Users.Login.Gmail;
+using Madladelax.Domain.Authentication.Users.Login.Phone;
 
 namespace Madladelax.Domain.Authentication.Users;
 
 public sealed partial class User : DomainAuditableEntity
 {
-    public string? PhoneNumber { get; private set; }
-    public string? Email { get; private set; }
+    public string? Nick { get; private set; }
     public Role Role { get; private set; }
-    public bool IsPhoneVerified { get; private set; }
-    public bool IsEmailVerified { get; private set; }
-    public string AuthCode() => PhoneNumber is not null ? PhoneNumber
-        : Email!;
-
-    private User(string? phoneNumber = null, string? email = null, bool isPhoneVerified = false, bool isEmailVerified = false)
+    private User() { }
+    public static User Create(string? nick = null)
     {
-        PhoneNumber = phoneNumber;
-        Email = email;
-        Role = Role.Base;
-        IsPhoneVerified = isPhoneVerified;
-        IsEmailVerified = isEmailVerified;
+        return new User
+        {
+            Nick = nick,
+            Role = Role.Base
+        };
     }
 
-    public static User GmailRegister(string gmail)
+    public static PhoneLogin RegisterByPhone(string phoneNumber)
     {
-        return new User(
-            email: gmail,
-            isEmailVerified: true);
+        var login = PhoneLogin.Register(phoneNumber);
+        return login;
     }
 
-    public static User PhoneRegister(string phoneNumber)
+    public static GmailLogin RegisterByGmail(string email, string? googleSub = null)
     {
-        return new User(
-            phoneNumber: phoneNumber,
-            isPhoneVerified: true);
+        var login = GmailLogin.Register(email, googleSub);
+        return login;
     }
 }
